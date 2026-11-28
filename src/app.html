@@ -2962,6 +2962,108 @@ GEN.pisn=function(){ var r=rnd(1,3), a, b;
     return {k:'mc',q:'Akú hodnotu má rímska číslica?',s:p[0],a:String(p[1]),o:shuffle(L.filter(function(q){ return q!==p; })).slice(0,3).map(function(q){ return String(q[1]); }).concat([String(p[1])])}; };
   mr.desc='Čítanie a zápis, roky, chybné zápisy, porovnávanie.';
 })();
+/* ---------- Písomka z matematiky 3. 12. 2026 – testy A, B, C ---------- */
+(function(){
+  function seeded(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; var t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+  var U=['','jeden','dva','tri','štyri','päť','šesť','sedem','osem','deväť'], TN=['desať','jedenásť','dvanásť','trinásť','štrnásť','pätnásť','šestnásť','sedemnásť','osemnásť','devätnásť'],
+      DS=['','','dvadsať','tridsať','štyridsať','päťdesiat','šesťdesiat','sedemdesiat','osemdesiat','deväťdesiat'],
+      ST=['','sto','dvesto','tristo','štyristo','päťsto','šesťsto','sedemsto','osemsto','deväťsto'];
+  function w3(n){ var h=Math.floor(n/100), r=n%100; return ST[h]+(r>=20?DS[Math.floor(r/10)]+U[r%10]:r>=10?TN[r-10]:U[r]); }
+  function slovom(n){ var m=Math.floor(n/1e6), t=Math.floor(n/1000)%1000, j=n%1000, out=[];
+    if(m) out.push((m===1?'jeden milión':m===2?'dva milióny':m<5?w3(m)+' milióny':w3(m)+' miliónov'));
+    if(t) out.push(t===1?'tisíc':t===2?'dvetisíc':w3(t)+'tisíc');
+    if(j) out.push(w3(j)); return out.join(' '); }
+  function okWords(n){ var t=Math.floor(n/1000)%1000, m=Math.floor(n/1e6); return !(t>2&&t%10===2)&&!(m>4&&m%10>0&&m%10<5)&&!(m>20&&m%10===1); }
+  function digs(n){ return String(n).split('').map(Number); }
+  function cs(n){ return digs(n).reduce(function(a,b){return a+b;},0); }
+  function list(a){ return a.map(fmt).join(', '); }
+  function uniq4(a,make){ var o=[a], g=0; while(o.length<4&&g++<200){ var x=make(); if(o.indexOf(x)<0) o.push(x); } return o; }
+  var RAD=[[1e6,'milióny','miliónov'],[1e5,'stotisícky','stotisícok'],[1e4,'desaťtisícky','desaťtisícok'],[1000,'tisícky','tisícok'],[100,'stovky','stoviek'],[10,'desiatky','desiatok']];
+
+  function build(){
+    var it=[];
+    // 1. spamäti
+    for(var i=0;i<2;i++){ var a=rnd(12,24), b=rnd(3,9); it.push(numQ('Vypočítaj spamäti.',a+' · '+b+' =',a*b)); }
+    for(i=0;i<2;i++){ var b2=rnd(3,9), q=rnd(12,24); it.push(numQ('Vypočítaj spamäti.',(b2*q)+' : '+b2+' =',q)); }
+    // 2. slovom → číslicami
+    var nw; do{ nw=rnd(10000,999999); }while(!okWords(nw)); it.push(numQ('Napíš číslo číslicami.',slovom(nw),nw));
+    do{ nw=rnd(1,19)*1e6+rnd(0,999)*1000+rnd(1,999); if(Math.random()<.5) nw-=nw%1000>500?0:0; }while(!okWords(nw)); it.push(numQ('Napíš číslo číslicami.',slovom(nw),nw));
+    // 3. z rádov
+    var parts=shuffle([[1e6,'miliónov'],[1e5,'stotisícok'],[1e4,'desaťtisícok'],[1000,'tisícok'],[100,'stoviek'],[10,'desiatok'],[1,'jednotiek']]).slice(0,4).sort(function(x,y){return y[0]-x[0];});
+    var CN=['','jeden','dva','tri','štyri','päť','šesť','sedem','osem','deväť'], sum=0, txt=parts.map(function(p){ var d=rnd(2,9); sum+=d*p[0]; return CN[d]+' '+(d<5?{1e6:'milióny',1e5:'stotisícky',1e4:'desaťtisícky',1000:'tisícky',100:'stovky',10:'desiatky',1:'jednotky'}[p[0]]:p[1]); });
+    it.push(numQ('Napíš číslo, ktoré má:',txt.join(', '),sum));
+    // 4./6. číslica na mieste
+    [5,6,4].forEach(function(k){ var n=rnd(1000000,99999999); it.push(numQ('Ktorá číslica udáva počet '+MIEST[k]+'?',fmt(n),Math.floor(n/Math.pow(10,k))%10,'hľadáme číslicu na mieste '+MIEST[k])); });
+    // 5. ciferný súčet
+    var N, S, Uh; N=rnd(1000,9999); var d=digs(N); S=cs(N); Uh=d[3]+d[1];
+    var good=function(x){ var e=digs(x); return x>=1000&&x<=9999&&cs(x)===S&&e[3]+e[1]===Uh; };
+    var o=[fmt(N)], g=0; while(o.length<4&&g++<500){ var x=rnd(1000,9999), e=digs(x); if(!good(x)&&(cs(x)===S||e[3]+e[1]===Uh)&&o.indexOf(fmt(x))<0) o.push(fmt(x)); }
+    it.push({k:'mc',q:'Ktoré štvorciferné číslo má ciferný súčet '+S+' a súčet číslic na mieste jednotiek a stoviek '+Uh+'?',a:fmt(N),o:o,e:'Ciferný súčet = súčet všetkých číslic. '+d.join(' + ')+' = '+S+'; jednotky + stovky: '+d[3]+' + '+d[1]+' = '+Uh+'.'});
+    // 7. zaokrúhlenie na desiatky – všetky možnosti
+    var R=rnd(15,190)*10; it.push({k:'mc',q:'Ktoré prirodzené čísla dajú po zaokrúhlení na desiatky '+fmt(R)+'?',a:'od '+fmt(R-5)+' po '+fmt(R+4),o:['od '+fmt(R-5)+' po '+fmt(R+4),'od '+fmt(R)+' po '+fmt(R+9),'od '+fmt(R-4)+' po '+fmt(R+5),'od '+fmt(R-5)+' po '+fmt(R+5)],e:'Nahor sa zaokrúhľujú čísla s 5 až 9 na mieste jednotiek, nadol s 0 až 4. Preto od '+fmt(R-5)+' po '+fmt(R+4)+'.'});
+    // 8. najmenšie a najväčšie na stovky
+    var R2=rnd(11,99)*100; it.push(numQ('Urči najmenšie prirodzené číslo, ktoré je po zaokrúhlení na stovky rovné danému číslu.','? → '+fmt(R2),R2-50,'od 50 nahor sa zaokrúhľuje nahor'));
+    var R3=rnd(11,99)*100; it.push(numQ('Urči najväčšie prirodzené číslo, ktoré je po zaokrúhlení na stovky rovné danému číslu.','? → '+fmt(R3),R3+49,'od 50 by sa už zaokrúhlilo nahor'));
+    // 9. hneď pred / za
+    var P=rnd(100,999)*1000; if(Math.random()<.5) P=P-1;
+    it.push(Math.random()<.5?numQ('Ktoré prirodzené číslo je hneď pred daným číslom?',fmt(P),P-1):numQ('Ktoré prirodzené číslo je hneď za daným číslom?',fmt(P),P+1));
+    var sp=pick([['hneď pred najmenším štvorciferným číslom',999],['hneď za najväčším štvorciferným číslom',10000],['hneď pred najmenším päťciferným číslom',9999],['hneď za najmenším šesťciferným číslom',100001],['hneď pred najväčším štvorciferným číslom',9998],['hneď za najmenším deväťciferným číslom',100000001]]);
+    it.push(numQ('Ktoré prirodzené číslo je '+sp[0]+'?','?',sp[1]));
+    // 10. hviezdičky
+    var A1=rnd(2,9), B1=rnd(1,7), C1=rnd(B1+1,9), D1=rnd(1,8);
+    var pat=[A1+'*'+B1+'*',''+A1+C1+'**',''+A1+C1+'*'+D1];
+    function fits(n,p){ var s=String(n); if(s.length!==p.length) return false; for(var k=0;k<4;k++) if(p[k]!=='*'&&p[k]!==s[k]) return false; return true; }
+    function fill(p){ return +p.replace(/\*/g,function(){ return rnd(0,9); }); }
+    var tri=[], gi=0; while(tri.length<4&&gi++<5000){ var x1=fill(pat[0]), y1=fill(pat[1]), z1=fill(pat[2]); var ok=x1<y1&&y1<z1, s1=x1+' < '+y1+' < '+z1;
+      if(tri.some(function(t){return t[0]===s1;})) continue;
+      if(tri.length===0){ if(ok) tri.push([s1]); } else if(!ok&&y1>=z1) tri.push([s1]); }
+    it.push({k:'mc',q:'Hviezdičky nahraď číslicami tak, aby bol zápis pravdivý: '+pat[0]+' < '+pat[1]+' < '+pat[2]+'. Ktorá možnosť je správna?',a:tri[0][0],o:tri.map(function(t){return t[0];}),e:'Čísla musia sedieť na vzor a každé musí byť menšie ako nasledujúce.'});
+    // 11. usporiadaj
+    var M=rnd(20,80)*1e6, nums=shuffle([M+rnd(1,9)*1e5+rnd(1,9)*1e4, M+rnd(1,9)*1e4, M+(rnd(2,9))*1e6, M+rnd(1,9)*1e5, M+rnd(1,9)*1e6+rnd(1,9)*1e5]);
+    nums=nums.filter(function(v,i){return nums.indexOf(v)===i;}).slice(0,5);
+    var desc=Math.random()<.5, srt=nums.slice().sort(function(a,b){return desc?b-a:a-b;});
+    var oo=uniq4(list(srt),function(){ var c=srt.slice(), k=rnd(0,c.length-2), t=c[k]; c[k]=c[k+1]; c[k+1]=t; if(Math.random()<.3){ var k2=rnd(0,c.length-2); t=c[k2]; c[k2]=c[k2+1]; c[k2+1]=t; } return list(c); });
+    it.push({k:'mc',q:'Usporiadaj čísla '+(desc?'zostupne (od najväčšieho po najmenšie)':'vzostupne (od najmenšieho po najväčšie)')+': '+list(nums),a:list(srt),o:oo,e:'Porovnávaj čísla od najvyššieho rádu.'});
+    // 12. množina x
+    var lo=rnd(10000,99000), par=pick(['párne','nepárne']); if((lo%2===0)!==(par==='párne')) lo++; var hi=lo+rnd(4,6)*2;
+    var sol=[]; for(var v=lo;v<hi;v+=2) sol.push(v);
+    it.push({k:'mc',q:'Urči všetky '+par+' prirodzené čísla x, pre ktoré platí '+fmt(lo)+' ≤ x < '+fmt(hi)+'.',a:list(sol),o:[list(sol),list(sol.concat([hi])),list(sol.slice(1)),list(sol.map(function(v){return v+1;}))],e:'≤ znamená „menšie alebo rovné“ – '+fmt(lo)+' patrí medzi riešenia. < znamená „menšie“ – '+fmt(hi)+' už nie.'});
+    // 13. porovnaj
+    for(i=0;i<2;i++){ var n1=rnd(100000,9999999), dd=digs(n1), k3=rnd(1,dd.length-2), t3=dd[k3]; dd[k3]=dd[k3+1]; dd[k3+1]=t3; var n2=+dd.join(''); if(n1===n2) n2=n1+pick([1000,-1000,10]);
+      if(Math.random()<.3){ n2=+String(n1).slice(0,-1); } it.push({k:'mc',fixed:true,q:'Porovnaj čísla – doplň znak nerovnosti.',s:fmt(n1)+'  ▢  '+fmt(n2),a:n1<n2?'<':'>',o:['<','>']}); }
+    // 14. nerovnosť
+    var zz=rnd(5,300), tp=pick([['<','≤'],['≤','<'],['<','<']]), z2=zz+rnd(3,4);
+    function inn(v){ return (tp[0]==='<'?v>zz:v>=zz)&&(tp[1]==='<'?v<z2:v<=z2); } var ss=[]; for(v=zz-1;v<=z2+1;v++) if(inn(v)) ss.push(v);
+    var o14=uniq4(list(ss),function(){ var c=[]; var a0=zz+rnd(-1,1), b0=z2+rnd(-1,1); for(var w=a0;w<=b0;w++) c.push(w); return list(c); });
+    it.push({k:'mc',q:'Ktoré prirodzené čísla z vyhovujú nerovnosti '+fmt(zz)+' '+tp[0]+' z '+tp[1]+' '+fmt(z2)+'?',a:list(ss),o:o14,e:'Pri < číslo nepatrí, pri ≤ patrí (na osi plný krúžok).'});
+    // 15. číselná os
+    var st=pick([3,500,2000,5000,20000,25000]), s0=rnd(1,40)*st*(st<10?1:1), i1=rnd(0,2), i2=i1+rnd(2,3), jj; do{ jj=rnd(0,6); }while(jj===i1||jj===i2);
+    var Lb={}; Lb[i1]=s0+i1*st; Lb[i2]=s0+i2*st; var q15=numQ('Číselná os má rovnaké dieliky. Aké číslo patrí na miesto B?','Medzi známymi číslami sú '+(i2-i1)+' dieliky.',s0+jj*st,'rozdiel čísel vydeľ počtom dielikov'); q15.svg=nline2Svg(7,Lb,jj,'B'); it.push(q15);
+    // 16. rozklad
+    var rd=[rnd(1,9)]; for(i=1;i<7;i++) rd.push(Math.random()<.25?0:rnd(1,9)); var rn=+rd.join('');
+    function rz(a){ return a.map(function(x,i){ return x?x+' · '+fmt(Math.pow(10,6-i)):null; }).filter(Boolean).join(' + '); }
+    var o16=uniq4(rz(rd),function(){ var c=rd.slice(), t=rnd(1,3); if(t===1){ var k=rnd(0,5), q=c[k]; c[k]=c[k+1]; c[k+1]=q; if(!c[0]) return rz(rd); } else if(t===2){ var nz=[1,2,3,4,5,6].filter(function(k){return c[k];}); if(!nz.length) return rz(rd); c[pick(nz)]=0; } else { var k4=rnd(1,6); c[k4]=(c[k4]+rnd(1,8))%10; } return rz(c); });
+    it.push({k:'mc',q:'Ktorý zápis je rozklad čísla '+fmt(rn)+' v desiatkovej sústave?',a:rz(rd),o:o16,e:'Nulové rády sa vynechávajú.'});
+    // 17. zaokrúhľovanie
+    var zn=rnd(1000000,19999999); var rr=shuffle(RAD.slice(0,5)).slice(0,3); var mode=['','nahor','nadol'];
+    rr.forEach(function(p,ix){ var m=mode[ix], x=zn; if(x%p[0]===0) x+=7; var res=m==='nahor'?Math.ceil(x/p[0])*p[0]:m==='nadol'?Math.floor(x/p[0])*p[0]:Math.round(x/p[0])*p[0];
+      it.push(numQ('Zaokrúhli na '+p[1]+(m?' '+m:'')+'.',fmt(x),res,m==='nahor'?'nahor = vždy na väčšie číslo':m==='nadol'?'nadol = vždy na menšie číslo (zvyšok zahodíš)':'cifra 5 a viac → nahor, 0 až 4 → nadol')); });
+    // 18. do rímskych
+    [rnd(41,99),rnd(101,499),rnd(1500,2030)].slice(0,3).forEach(function(n,ix){ if(ix<2||1) it.push({k:'typed',q:'Zapíš rímskymi číslicami.',w:fmt(n),a:[roman(n)],hint:'',e:''}); });
+    // 19. z rímskych
+    [rnd(60,99),rnd(400,499),rnd(1800,2030)].forEach(function(n){ it.push(numQ('Zapíš v desiatkovej číselnej sústave.',roman(n),n)); });
+    // 20. postupnosť
+    var sq=pick([[rnd(5,9)*1e4,1e4],[1e5,2e5],[rnd(80,82)*1e5+25000,25000],[rnd(30,40)*1e5,50000],[rnd(40,45)*1e5+50000,1e5],[rnd(70,80)*1e5,-150000]]);
+    var a0=sq[0], ds=sq[1]; it.push(numQ('Napíš ďalšie číslo v postupnosti.',list([a0,a0+ds,a0+2*ds])+', ___',a0+3*ds,'zisti, o koľko sa čísla menia'));
+    it.push(numQ('Napíš tretie ďalšie číslo v postupnosti.',list([a0,a0+ds,a0+2*ds])+', ___, ___, ?',a0+5*ds,'pripočítaj (alebo odpočítaj) rozdiel trikrát'));
+    return it;
+  }
+  var orig=Math.random;
+  [['A',20261203],['B',20261204],['C',20261205]].forEach(function(p){
+    Math.random=seeded(p[1]); var items; try{ items=build(); } finally{ Math.random=orig; }
+    T.push({id:'m-pis'+p[0],sub:'mat',name:'Písomka – test '+p[0],desc:'Celá písomka nanečisto: násobenie a delenie, čísla nad 10 000, zaokrúhľovanie, rímske čísla.',n:items.length,items:items});
+  });
+})();
 T.concat(D).forEach(function(t){ t.items.forEach(function(it,i){ it.id=t.id+'#'+i; }); });
 
 if(typeof document==='undefined'){ module.exports={buildTest2:buildTest2,buildMathTest:buildMathTest,genAbc:genAbc,skCmp:skCmp,GEN:GEN,genRound:genRound,roman:roman,fmt:fmt,SUBJ:SUBJ,tagTokens:tagTokens,typedOk:typedOk,buildTest:buildTest,T:T,D:D,SD:SD,DET:DET,PAD:PAD,parseGaps:parseGaps,autoGap:autoGap,splitSentences:splitSentences,pickTokens:pickTokens,answerText:answerText,promptText:promptText,normItem:normItem,norm:norm,bare:bare,hlWord:hlWord,plain:plain,grade:grade}; return; }
@@ -2995,7 +3097,7 @@ function show(id){
 }
 function meta(t){ var b=best[t.id], f=freshCount(t); return (t.rev?'opakovanie zo 4. ročníka · ':'')+(t.gen?'stále nové príklady':(f===t.items.length?t.items.length+' úloh':f?f+' nových z '+t.items.length:'všetkých '+t.items.length+' prejdených'))+(b?' · najlepšie '+b.p+' %':''); }
 /* ---------- stav tém: preberáme teraz / už sme prebrali / dopredu (spoločné pre oba tablety) ---------- */
-var TERAZ=['s-prisl','s-znel','s-rozpr','s-pies',
+var TERAZ=['m-pisA','m-pisB','m-pisC','s-prisl','s-znel','s-rozpr','s-pies',
   'm-rim','m-os','m-porov2',
   'a-rod','a-zam','a-u2','a-2a',
   'g-objav','g-mapa','g-pohyby','g-povrch','b-cicav','b-vtaky','b-zivoc','d-pram','d-rod'];
@@ -3471,6 +3573,10 @@ Object.assign(LEARN,{
   ['Zuby','',['šelmy (mäsožravce) – veľké ostré špicáky','bylinožravce – široké stoličky na rozomieľanie']],
   ['Lesné cicavce','Mláďatá cicavcov sajú materské mlieko, telo majú pokryté srsťou.',['jeleň – jelenica – jelenča; srnec – srna – srnča; diviak – diviačica – prasiatko','samce jeleňa a srnca majú parohy, každý rok ich zhodia','medveď spí v brlohu, veverica má hajno','jež a medveď prespia zimu']],
   ['Lesné vtáky','Vtáky majú perie, zobák a kladú vajíčka.',['ďateľ – „lekár lesa“, vyberá hmyz z kôry','sova – loví v noci','kukučka – kladie vajíčka do cudzích hniezd, na zimu odlieta','jastrab – dravec s pazúrmi a zahnutým zobákom','drozd – spevavec, sojka – skrýva žalude']]],
+ 'm-pisA':[
+  ['Na písomke bude','',['násobenie a delenie mimo malej násobilky (14 · 7, 152 : 8)','čísla nad 10 000 – zápis slovom a číslicami, rády, rozklad','ciferný súčet, párne a nepárne čísla','porovnávanie a usporadúvanie, nerovnosti, číselná os','zaokrúhľovanie – aritmetické, nahor, nadol','rímske čísla']],
+  ['Zaokrúhľovanie','',['aritmetické: rozhoduje číslica za rádom – 0 až 4 nadol, 5 až 9 nahor','nahor: vždy na väčšie číslo (7 253 481 na stotisícky nahor = 7 300 000)','nadol: vždy na menšie číslo (7 253 481 na desaťtisícky nadol = 7 250 000)','najmenšie číslo, ktoré dá na stovky 1 900, je 1 850; najväčšie je 1 949']],
+  ['Pozor na','',['≤ znamená menšie alebo rovné – hraničné číslo patrí medzi riešenia','hneď pred najmenším štvorciferným číslom je 999','rímske: I=1, V=5, X=10, L=50, C=100, D=500, M=1000; IV=4, IX=9, XL=40, XC=90, CD=400, CM=900']]],
  'g-objav':[
   ['Zámorské objavy','Moreplavci hľadali novú cestu do Indie za korením a zlatom.',['1492 – Krištof Kolumbus sa doplavil do Ameriky (myslel si, že je v Indii)','Amerika má meno podľa Ameriga Vespucciho; Vikingovia tam boli už okolo roku 1000','1498 – Vasco da Gama: cesta do Indie okolo Afriky','1519 – 1522 – Magellanova výprava prvýkrát okolo sveta → Zem je guľatá']],
   ['Póly a hlbiny','',['severný pól – Robert Peary (1909, dnes sa o tom pochybuje)','južný pól – Roald Amundsen (1911), Robert Scott o mesiac neskôr','Mariánska priekopa (Tichý oceán, takmer 11 km) – Jacques Piccard a Don Walsh, batyskaf Trieste (1960)','Mount Everest – Edmund Hillary a Tenzing Norgay (1953)']],
@@ -3480,6 +3586,7 @@ Object.assign(LEARN,{
   ['Teta, ujo, bratranec','',["aunt – sestra mamy alebo otca (Lucy is Tim's aunt)","uncle – brat mamy alebo otca, aj tetin manžel (Tom is Tim's uncle)","cousin – dieťa tety alebo uja; chlapec aj dievča (Sam is Tim's cousin)"]],
   ["Privlastňovacie 's",'Komu niekto patrí, vyjadríme pomocou \'s.',["Tim's sister – Timova sestra","my mum's brother – brat mojej mamy = my uncle"]]]
 });
+LEARN['m-pisB']=LEARN['m-pisC']=LEARN['m-pisA'];
 function isEn(s){ return /[A-Za-z]/.test(s)&&!/[áäčďéíĺľňóôŕšťúýžÁÄČĎÉÍĹĽŇÓÔŔŠŤÚÝŽ]/.test(s); }
 var enVoice=null;
 function findEn(){ try{ var vs=speechSynthesis.getVoices(); enVoice=vs.filter(function(v){return /^en[-_]GB/i.test(v.lang);})[0]||vs.filter(function(v){return /^en/i.test(v.lang);})[0]||null; }catch(e){ enVoice=null; } }
@@ -3981,6 +4088,7 @@ function streak(){
 }
 var HOURS={sj:6,mat:5,aj:3,geo:2,bio:2,dej:1};
 var EXAMS=store.get('s5.exams',[]); if(!Array.isArray(EXAMS)) EXAMS=[];
+if(!store.get('s5.seed-pis1203',0)){ if(!EXAMS.some(function(x){ return /^m-pis[ABC]$/.test(x.tid); })) EXAMS.push({tid:'m-pisA',date:'2026-12-03'}); store.set('s5.exams',EXAMS); store.set('s5.seed-pis1203',1); }
 var SRS=store.get('s5.srs',{}); if(!SRS||typeof SRS!=='object') SRS={};
 var PLAN=store.get('s5.plan',null);
 var SRS_DAYS=[1,2,4,7,14,30];
