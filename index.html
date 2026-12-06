@@ -2857,43 +2857,84 @@ GEN.pisn=function(){ var r=rnd(1,3), a, b;
   it=it.concat(matchItems([['mať maslo na hlave','mať niečo na svedomí'],['robiť z komára somára','zveličovať'],['hádzať hrach na stenu','hovoriť zbytočne'],['kúpiť mačku vo vreci','kúpiť bez pozretia']],'Spoj porekadlo s jeho významom.'));
   add('s-prisl','sj','Príslovia, porekadlá, pranostiky, prirovnania','Ľudová múdrosť, predpoveď počasia, prirovnania s „ako“.',it);
 
-  // ===== BIO: lesné vtáky a cicavce, potrava
-  var POT=['bylinožravec','mäsožravec','všežravec'];
-  var PZ=[['srnec hôrny','bylinožravec'],['jeleň lesný','bylinožravec'],['zajac poľný','bylinožravec'],['veverica stromová','bylinožravec'],
-   ['vlk dravý','mäsožravec'],['rys ostrovid','mäsožravec'],['líška hrdzavá','mäsožravec'],['jastrab veľký','mäsožravec'],['sova lesná','mäsožravec'],
-   ['diviak lesný','všežravec'],['medveď hnedý','všežravec'],['ježko východoeurópsky','hmyzožravec']];
-  var b=PZ.map(function(r){ return {k:'mc',fixed:true,q:'Čím sa živí tento živočích?',s:r[0],a:r[1],o:r[1]==='hmyzožravec'?['hmyzožravec','bylinožravec','všežravec']:POT,
-    e:r[1]==='hmyzožravec'?'Ježko sa živí najmä hmyzom, dážďovkami a slimákmi – je hmyzožravec.':r[0]==='líška hrdzavá'?'Líška loví hlavne hlodavce, ale zje aj ovocie – v škole ju zaraďujeme medzi mäsožravé šelmy.':''}; });
+  // ===== BIO: lesné cicavce a lesné vtáky – podľa zošita (6. 12.)
+  var POT=['bylinožravec','všežravec','mäsožravec','hmyzožravec'];
+  var b=[['srnec lesný','bylinožravec'],['jeleň lesný','bylinožravec'],['veverica stromová','bylinožravec'],['zubor hôrny','bylinožravec'],['muflón lesný','bylinožravec'],
+   ['medveď hnedý','všežravec'],['jazvec','všežravec'],['sviňa divá','všežravec'],
+   ['kuna lesná','mäsožravec'],['líška hrdzavá','mäsožravec'],['rys ostrovid','mäsožravec'],['vlk dravý','mäsožravec'],['netopier veľký','hmyzožravec']]
+   .map(function(r){ return {k:'mc',fixed:true,q:'Do ktorej skupiny patrí podľa potravy?',s:r[0],a:r[1],o:POT}; });
   b=b.concat([
-   ['Kto je bylinožravec?','živočích, ktorý sa živí rastlinami',['živočích, ktorý loví iné živočíchy','živočích, ktorý je všetko','živočích, ktorý sa živí hmyzom']],
-   ['Kto je mäsožravec?','živočích, ktorý sa živí inými živočíchmi',['živočích, ktorý sa živí trávou','živočích, ktorý neje nič','živočích, ktorý je iba ovocie']],
-   ['Kto je všežravec?','živočích, ktorý sa živí rastlinami aj živočíchmi',['živočích, ktorý je iba mäso','živočích, ktorý je iba trávu','živočích, ktorý neje v zime']],
-   ['Aké zuby majú mäsožravce (šelmy)?','ostré a veľké špicáky na trhanie koristi',['iba ploché stoličky na trávu','žiadne zuby','zobák']],
-   ['Aké zuby majú bylinožravce?','široké stoličky na rozomieľanie rastlín',['veľké ostré špicáky','zobák','jedovaté zuby']],
-   ['Ako sa volajú mäsožravé cicavce, ktoré lovia korisť (vlk, rys, líška)?','šelmy',['párnokopytníky','hlodavce','plazy']],
-   ['Ako voláme samca, samicu a mláďa jeleňa?','jeleň, jelenica, jelenča',['srnec, srna, srnča','kanec, diviačica, prasiatko','vlk, vlčica, vĺča']],
-   ['Ako voláme samca, samicu a mláďa srnca?','srnec, srna, srnča',['jeleň, jelenica, jelenča','kanec, sviňa, ciciak','baran, ovca, jahňa']],
-   ['Ako voláme samca, samicu a mláďa diviaka?','diviak (kanec), diviačica, prasiatko',['jeleň, jelenica, jelenča','srnec, srna, srnča','vlk, vlčica, vĺča']],
-   ['Čo majú na hlave samce jeleňa a srnca a každý rok im odpadnú?','parohy',['rohy, ktoré nikdy neodpadnú','ulitu','perie']],
-   ['Ktorý cicavec lieta?','netopier',['veverica','jež','krt']],
-   ['Ktorý lesný cicavec cez zimu spí zimným spánkom?','jež a medveď',['srnec','vlk','zajac']],
-   ['Ako sa volá hniezdo veverice?','hajno',['brloh','nora','úľ']],
-   ['Kde prespáva zimu medveď?','v brlohu',['v hajne','v hniezde na strome','vo vode']],
-   ['Ktorý vták buší zobákom do kôry a vyťahuje hmyz?','ďateľ',['sova','kukučka','sojka']],
-   ['Ktorý vták kladie vajíčka do hniezd iných vtákov?','kukučka',['ďateľ','drozd','sýkorka']],
-   ['Ktorý vták loví v noci a vidí v tme?','sova',['ďateľ','sýkorka','kukučka']],
-   ['Prečo je ďateľ „lekárom lesa“?','vyberá zo stromov hmyz, ktorý im škodí',['lieči zvieratá','sadí stromy','stavia hniezda pre iných']],
-   ['Ktorý vták je spevavec?','drozd čierny',['jastrab','sova','bažant']],
-   ['Ktorý vták je dravec?','jastrab',['sýkorka','drozd','ďateľ']],
-   ['Čo majú dravce na lov koristi?','ostré pazúry a zahnutý zobák',['plávacie blany','ploché zuby','dlhé uši']],
-   ['Ktorý vták u nás na zimu odlieta?','kukučka',['sýkorka','ďateľ','sojka']],
-   ['Ktorá sojka je známa tým, že na zimu skrýva žalude?','sojka obyčajná',['sova lesná','drozd čierny','kukučka jarabá']],
-   ['Kam patria vtáky a cicavce?','medzi stavovce',['medzi bezstavovce','medzi hmyz','medzi rastliny']],
-   ['Čím sa líšia cicavce od ostatných živočíchov?','mláďatá sajú materské mlieko',['majú perie','kladú vajíčka do vody','majú šupiny']],
-   ['Čím je pokryté telo vtákov?','perím',['srsťou','šupinami','holou kožou']],
-   ['Ako sa rozmnožujú vtáky?','kladú vajíčka a zahrievajú ich v hniezde',['rodia živé mláďatá, ktoré sajú mlieko','delia sa','výtrusmi']]].map(mc));
-  b=b.concat(matchItems([['vlk','mäsožravec'],['srnec','bylinožravec'],['diviak','všežravec'],['ježko','hmyzožravec']],'Spoj živočícha s tým, čím sa živí.'));
-  add('b-cicav','bio','Lesné vtáky a cicavce','Mäsožravce, bylinožravce, všežravce, šelmy, ďateľ, sova, kukučka.',b);
+   ['Čo platí pre všetky cicavce?','rodia živé mláďatá, ktoré cicajú materské mlieko, telo pokrýva srsť',['kladú vajíčka, telo pokrýva perie','dýchajú žiabrami','telo pokrývajú šupiny']],
+   ['Kto sú bylinožravce?','živočíchy, ktoré sa živia rastlinnou potravou',['živočíchy, ktoré sa živia živočíšnou potravou','živočíchy, ktoré jedia rastlinnú aj živočíšnu potravu','živočíchy, ktoré sa živia iba hmyzom']],
+   ['Kto sú všežravce?','živočíchy, ktoré sa živia živočíšnou aj rastlinnou potravou',['živočíchy, ktoré sa živia len rastlinami','živočíchy, ktoré sa živia len mäsom','živočíchy, ktoré sa živia len hmyzom']],
+   ['Kto sú mäsožravce?','živočíchy, ktoré sa živia živočíšnou potravou',['živočíchy, ktoré sa živia rastlinnou potravou','živočíchy, ktoré sa živia bukvicami a žaluďmi','živočíchy, ktoré nepotrebujú potravu']],
+   ['Čím sa živí srnec lesný?','bylinami a výhonkami stromov',['hrabošmi a hmyzom','zdochlinami','hmyzom']],
+   ['Čo zhadzuje samec srnca na jeseň?','parohy',['srsť','kopytá','rohy, ktoré sú duté']],
+   ['Ako sa volá samica jeleňa?','laň',['srna','sviňa','vlčica']],
+   ['Ako sa ozýva jeleň v čase párenia?','hlasným „trúbením“',['vytím','pískaním','spevom']],
+   ['Ako žije jeleň lesný?','v stádach',['vo svorkách','v čriedach','sám v nore']],
+   ['Aké zuby má veverica stromová?','hlodavé',['jedovaté','kly','žiadne']],
+   ['Čím sa živí veverica stromová?','semenami, hubami, orieškami a drobnými živočíchmi',['iba trávou','hrabošmi a zajacmi','iba hmyzom']],
+   ['Ktorý je najväčší voľne žijúci živočích na Slovensku?','zubor hôrny',['medveď hnedý','jeleň lesný','vlk dravý']],
+   ['Kde na Slovensku žije zubor hôrny?','v NP Poloniny',['vo Vysokých Tatrách','v Čadci','v Bratislave']],
+   ['Koľko môže vážiť samec zubra?','aj 1 000 kg',['asi 10 kg','asi 100 kg','asi 50 kg']],
+   ['Ktorý lesný bylinožravec má rohy, ktoré sú duté?','muflón lesný',['srnec lesný','jeleň lesný','zubor hôrny']],
+   ['Čím sa živí medveď hnedý?','lesnými plodmi, zdochlinami a larvami hmyzu',['iba trávou','iba veveričkami','iba hmyzom']],
+   ['Ktoré dva všežravce sa ukladajú na zimný spánok?','medveď hnedý a jazvec',['sviňa divá a líška','vlk a rys','srnec a jeleň']],
+   ['Ako žije sviňa divá?','v čriedach',['vo svorkách','v stádach','sama na strome']],
+   ['Čím je pokrytá koža svine divej?','hrubými štetinami',['perím','šupinami','mäkkou srsťou ako u veverice']],
+   ['Čo má sviňa divá nápadné?','kly',['parohy','duté rohy','štetinky na ušniciach']],
+   ['Čím sa živí sviňa divá?','bukvicami, žaluďmi, korienkami a larvami hmyzu',['iba mäsom','iba trávou','veveričkami']],
+   ['Čo je najobľúbenejšia korisť kuny lesnej?','veveričky',['zubry','ryby','jelene']],
+   ['Ktorú nebezpečnú chorobu prenáša líška hrdzavá?','besnotu',['chrípku','ovčie kiahne','nádchu']],
+   ['Čo má rys ostrovid na konci ušníc?','štetinky',['parohy','perie','kly']],
+   ['Ako loví rys ostrovid?','skokom',['vo svorke','v noci letí','štetinami']],
+   ['Ako žije vlk dravý?','vo svorkách',['v stádach','v čriedach','sám v brlohu']],
+   ['Ako loví vlk dravý?','korisť prenasleduje, kým ju neuštve',['loví skokom zo stromu','číha vo vode','loví v lete hmyz']],
+   ['Ktorý cicavec lieta?','netopier veľký',['veverica stromová','kuna lesná','rys ostrovid']],
+   ['Ako sa netopier orientuje v priestore?','ušnicou zachytáva zvuk odrazený od okolitých predmetov',['vidí v tme veľkými očami','čuchom','dotykom krídel']],
+   ['Čím sa živí netopier veľký?','hmyzom',['semenami','zdochlinami','hubami']]].map(mc));
+  b=b.concat(matchItems([['srnec lesný','zhadzuje parohy'],['muflón lesný','duté rohy'],['rys ostrovid','štetinky na ušniciach'],['sviňa divá','žije v čriedach']],'Spoj živočícha s tým, čo o ňom platí.'));
+  b=b.concat(matchItems([['vlk dravý','žije vo svorkách'],['líška hrdzavá','prenáša besnotu'],['zubor hôrny','NP Poloniny'],['netopier veľký','orientuje sa zvukom']],'Spoj živočícha s tým, čo o ňom platí.'));
+  b=b.concat(matchItems([['medveď hnedý','všežravec'],['jeleň lesný','bylinožravec'],['kuna lesná','mäsožravec'],['netopier veľký','hmyzožravec']],'Spoj živočícha so skupinou podľa potravy.'));
+  add('b-cicav','bio','Lesné cicavce','Bylinožravce, všežravce, mäsožravce, hmyzožravce – podľa zošita.',b);
+
+  var v=[
+   ['Na čo sa vtákom premenili predné končatiny?','na krídla',['na plutvy','na labky s pazúrmi','na zobák']],
+   ['Čím je pokryté telo vtákov?','perím',['srsťou','šupinami','štetinami']],
+   ['Ako sa volá vrchné perie vtákov?','obrysové perie',['páperie','letky','štetiny']],
+   ['Ako sa volá spodné perie vtákov?','páperie',['obrysové perie','letky','srsť']],
+   ['Ako sa volajú pera na krídlach a chvoste?','letky',['páperie','obrysové perie','šupiny']],
+   ['Čo je typické pre dravce?','hákovitý zobák, silné pazúry, veľké oči',['plávacie blany a plochý zobák','mäkké perie a nočný život','hlasný spev']],
+   ['Čo loví myšiak lesný?','hraboše',['menšie vtáky','chlpaté húsenice','žalude']],
+   ['Čo loví jastrab lesný?','menšie vtáky',['hraboše','larvy hmyzu','semená']],
+   ['Čo udržujú dravce v prírode?','biologickú rovnováhu',['čistotu vody','teplo v lese','zásoby žaluďov']],
+   ['Čo je typické pre sovy?','sú nočné, majú dobrý zrak, zahnutý zobák, mäkké perie a tichý let',['sú denné a hlasno spievajú','majú plochý zobák a plávajú','sú sťahovavé a kladú vajíčka do cudzích hniezd']],
+   ['Prečo sova letí potichu?','má mäkké perie',['má malé krídla','nemá letky','letí len cez deň']],
+   ['Ktoré vtáky sú sovy?','výr skalný, sova lesná, kuvik vrabčí',['myšiak lesný, jastrab lesný','ďateľ veľký, kukučka jarabá','pinka lesná, hýľ lesný']],
+   ['Ktoré vtáky sú chránené?','dravce a sovy',['len spevavce','žiadne','len kukučka']],
+   ['Čím sa živí ďateľ veľký?','larvami hmyzu',['semenami','chlpatými húsenicami','hrabošmi']],
+   ['Ako vyberá ďateľ larvy spod kôry?','lepkavým jazykom',['pazúrmi','krídlami','nohami']],
+   ['Čím sa živí kukučka jarabá?','chlpatými húsenicami',['larvami spod kôry','hrabošmi','žaluďmi']],
+   ['Kam znáša kukučka vajíčka?','do cudzích hniezd',['do vlastného hniezda na zemi','do vody','do dutiny stromu, ktorú vyhĺbi']],
+   ['Ako sa volá to, že kukučka znáša vajíčka do cudzích hniezd?','hniezdny parazitizmus',['biologická rovnováha','zimný spánok','sťahovanie']],
+   ['Čím sa živí tetrov hlucháň?','semenami, listami a púčikmi',['hrabošmi','menšími vtákmi','chlpatými húsenicami']],
+   ['Čím sa živí sojka škriekavá?','slimákmi, hmyzom a plodmi',['iba hrabošmi','iba semenami','iba rybami']],
+   ['Čo si robí sojka škriekavá do zásoby?','zásoby žaluďov v pôde',['zásoby hrabošov','hniezda pre kukučky','zásoby vody']],
+   ['Prečo spevavce spievajú?','ohraničujú si hlasom svoje územie',['lákajú tak hraboše','zahrievajú sa','plašia dravce']],
+   ['Ktoré vtáky sú spevavce?','slávik červienka, sýkorka bielolíca, pinka lesná',['výr skalný, kuvik vrabčí, sova lesná','myšiak lesný, jastrab lesný','tetrov hlucháň, kukučka jarabá']],
+   ['Ako pomáhajú lesu vtáky, ktoré sa živia rastlinnou potravou?','rozširujú trusom semená',['lovia hraboše','bránia premnoženiu hmyzu','robia zásoby v pôde pre iné zvieratá']],
+   ['Ako pomáhajú lesu hmyzožravé vtáky?','bránia premnoženiu hmyzu',['rozširujú semená','lovia hraboše','ohraničujú územie']]].map(mc);
+  var SK=[['ďateľ veľký','stály'],['kukučka jarabá','sťahovavý'],['tetrov hlucháň','stály'],['sojka škriekavá','stály']];
+  v=v.concat(SK.map(function(r){ return {k:'mc',fixed:true,q:'Je tento vták stály, alebo sťahovavý?',s:r[0],a:r[1],o:['stály','sťahovavý']}; }));
+  var SKUP=['dravec','sova','spevavec'];
+  v=v.concat([['myšiak lesný','dravec'],['jastrab lesný','dravec'],['výr skalný','sova'],['sova lesná','sova'],['kuvik vrabčí','sova'],['slávik červienka','spevavec'],['hýľ lesný','spevavec'],
+   ['sýkorka bielolíca','spevavec'],['brhlík lesný','spevavec'],['pinka lesná','spevavec'],['stehlík čížavý','spevavec'],['sýkorka chocholatá','spevavec']]
+   .map(function(r){ return {k:'mc',fixed:true,q:'Do ktorej skupiny patrí tento vták?',s:r[0],a:r[1],o:SKUP}; }));
+  v=v.concat(matchItems([['myšiak lesný','loví hraboše'],['jastrab lesný','loví menšie vtáky'],['ďateľ veľký','lepkavý jazyk'],['kukučka jarabá','hniezdny parazitizmus']],'Spoj vtáka s tým, čo o ňom platí.'));
+  v=v.concat(matchItems([['sojka škriekavá','zásoby žaluďov'],['tetrov hlucháň','semená, listy, púčiky'],['sovy','tichý let'],['spevavce','ohraničujú územie hlasom']],'Spoj vtáka s tým, čo o ňom platí.'));
+  v=v.concat(matchItems([['obrysové perie','vrchné perie'],['páperie','spodné perie'],['letky','krídla a chvost']],'Spoj druh peria s tým, kde je.'));
+  add('b-lvtaky','bio','Lesné vtáky','Perie, dravce, sovy, ďateľ, kukučka, tetrov, sojka, spevavce – podľa zošita.',v);
 
   // ===== AJ: rodinný strom
   var FAM={George:{s:'m'},Rose:{s:'f'},Peter:{s:'m'},Anna:{s:'f'},Lucy:{s:'f'},Tom:{s:'m'},Tim:{s:'m'},Kate:{s:'f'},Sam:{s:'m'},Emma:{s:'f'}};
@@ -3153,7 +3194,7 @@ function meta(t){ var b=best[t.id], f=freshCount(t); return (t.rev?'opakovanie z
 var TERAZ=['s-prisl','s-znel','s-rozpr','s-pies',
   'm-rim','m-os','m-porov2',
   'a-2c','a-u2','a-rod','a-zam','a-2a',
-  'g-objav','g-mapa','g-pohyby','g-povrch','b-cicav','b-vtaky','b-zivoc','d-pram','d-rod'];
+  'g-objav','g-mapa','g-pohyby','g-povrch','b-lvtaky','b-cicav','d-pram','d-rod'];
 function stavDef(t){ return TERAZ.indexOf(t.id)>-1?'teraz':t.later?'dopredu':'prebrate'; }
 var OVR=store.get('s5.stav',{}); if(!OVR||typeof OVR!=='object') OVR={};
 var editing=false;
@@ -3622,14 +3663,17 @@ Object.assign(LEARN,{
   ['Prirovnanie','Porovnáva vlastnosti dvoch vecí, najčastejšie pomocou slova ako.',['biely ako sneh','hladný ako vlk','pracovitý ako včielka','pomalý ako slimák']],
   ['Ako ich rozlíšiť','',['je to celá veta s ponaučením → príslovie','je to o počasí → pranostika','je tam „ako“ a porovnanie → prirovnanie','je to obrazné spojenie bez ponaučenia → porekadlo']]],
  'b-cicav':[
-  ['Podľa potravy','',['bylinožravce – rastliny: srnec, jeleň, zajac, veverica','mäsožravce – iné živočíchy: vlk, rys, líška, jastrab, sova','všežravce – rastliny aj živočíchy: diviak, medveď','hmyzožravce – hmyz: jež, netopier']],
-  ['Zuby','',['šelmy (mäsožravce) – veľké ostré špicáky','bylinožravce – široké stoličky na rozomieľanie']],
-  ['Lesné cicavce','Mláďatá cicavcov sajú materské mlieko, telo majú pokryté srsťou.',['jeleň – jelenica – jelenča; srnec – srna – srnča; diviak – diviačica – prasiatko','samce jeleňa a srnca majú parohy, každý rok ich zhodia','medveď spí v brlohu, veverica má hajno','jež a medveď prespia zimu']],
-  ['Lesné vtáky','Vtáky majú perie, zobák a kladú vajíčka.',['ďateľ – „lekár lesa“, vyberá hmyz z kôry','sova – loví v noci','kukučka – kladie vajíčka do cudzích hniezd, na zimu odlieta','jastrab – dravec s pazúrmi a zahnutým zobákom','drozd – spevavec, sojka – skrýva žalude']]],
- 'm-pisA':[
-  ['Na písomke bude','',['násobenie a delenie mimo malej násobilky (14 · 7, 152 : 8)','čísla nad 10 000 – zápis slovom a číslicami, rády, rozklad','ciferný súčet, párne a nepárne čísla','porovnávanie a usporadúvanie, nerovnosti, číselná os','zaokrúhľovanie – aritmetické, nahor, nadol','rímske čísla']],
-  ['Zaokrúhľovanie','',['aritmetické: rozhoduje číslica za rádom – 0 až 4 nadol, 5 až 9 nahor','nahor: vždy na väčšie číslo (7 253 481 na stotisícky nahor = 7 300 000)','nadol: vždy na menšie číslo (7 253 481 na desaťtisícky nadol = 7 250 000)','najmenšie číslo, ktoré dá na stovky 1 900, je 1 850; najväčšie je 1 949']],
-  ['Pozor na','',['≤ znamená menšie alebo rovné – hraničné číslo patrí medzi riešenia','hneď pred najmenším štvorciferným číslom je 999','rímske: I=1, V=5, X=10, L=50, C=100, D=500, M=1000; IV=4, IX=9, XL=40, XC=90, CD=400, CM=900']]],
+  ['Cicavce','Rodia živé mláďatá, ktoré po narodení cicajú materské mlieko. Telo pokrýva srsť.',[]],
+  ['Bylinožravce – rastlinná potrava','',['srnec lesný – byliny a výhonky stromov; samec má parohy, na jeseň ich zhadzuje','jeleň lesný – žije v stádach, v čase párenia „trúbi“, samica je laň','veverica stromová – hlodavé zuby; semená, huby, oriešky, drobné živočíchy','zubor hôrny – najväčší voľne žijúci živočích na Slovensku (NP Poloniny), samec aj 1 000 kg','muflón lesný – rohy, ktoré sú duté']],
+  ['Všežravce – rastlinná aj živočíšna potrava','',['medveď hnedý – zimný spánok; lesné plody, zdochliny, larvy hmyzu','jazvec – zimný spánok','sviňa divá – žije v čriedach, hrubé štetiny, nápadné kly; bukvice, žalude, korienky, larvy']],
+  ['Mäsožravce – živočíšna potrava','',['kuna lesná – hraboše, hmyz, najradšej veveričky','líška hrdzavá – hlodavce, prenáša besnotu','rys ostrovid – štetinky na konci ušníc, loví skokom','vlk dravý – žije vo svorkách, korisť prenasleduje, kým ju neuštve']],
+  ['Hmyzožravce','',['netopier veľký – lietajúci cicavec, orientuje sa zvukom odrazeným od predmetov (zachytáva ho ušnicou), živí sa hmyzom']]],
+ 'b-lvtaky':[
+  ['Stavba tela','Predné končatiny sa premenili na krídla. Telo je pokryté perím.',['obrysové perie – vrchné','páperie – spodné','letky – na krídlach a chvoste']],
+  ['Dravce a sovy (sú chránené)','',['dravce – hákovitý zobák, silné pazúry, veľké oči; udržujú biologickú rovnováhu','myšiak lesný – loví hraboše; jastrab lesný – loví menšie vtáky','sovy – nočné, dobrý zrak, zahnutý zobák, mäkké perie, tichý let','výr skalný, sova lesná, kuvik vrabčí']],
+  ['Ďalšie lesné vtáky','',['ďateľ veľký – larvy hmyzu vyberá lepkavým jazykom spod kôry; stály','kukučka jarabá – chlpaté húsenice; sťahovavá; vajíčka do cudzích hniezd = hniezdny parazitizmus','tetrov hlucháň – semená, listy, púčiky; stály','sojka škriekavá – slimáky, hmyz, plody; zásoby žaluďov v pôde; stály']],
+  ['Spevavce','Hlasom si ohraničujú svoje územie.',['slávik červienka, hýľ lesný, sýkorka bielolíca, brhlík lesný, pinka lesná, stehlík čížavý, sýkorka chocholatá']],
+  ['Význam vtákov','',['rastlinožravé vtáky rozširujú trusom semená','hmyzožravé vtáky bránia premnoženiu hmyzu']]],
  'a-2c':[
   ['Slovíčka 2C','',['classmate – spolužiak, neighbour – sused, student – študent','policeman – policajt, postman – poštár, singer – spevák, film star – filmová hviezda','alive – nažive × dead – mŕtvy; new – nový; friendly – priateľský; very – veľmi','road – cesta; over there – tam (neďaleko); yes – áno, no – nie']],
   ['Frázy','',['Pleased to meet you. – Teší ma.','Excuse me. – Prepáčte.','Thank you. – Ďakujem.']],
@@ -4259,6 +4303,6 @@ initShared();
 })();
 </script>
 
-<script>window.EDU_VER="6. 12. 2026 18:29";if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){});});}</script>
+<script>window.EDU_VER="6. 12. 2026 18:31";if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){});});}</script>
 </body>
 </html>
