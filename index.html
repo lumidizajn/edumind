@@ -3080,6 +3080,43 @@ GEN.pisn=function(){ var r=rnd(1,3), a, b;
     T.push({id:'m-pis'+p[0],sub:'mat',name:'Písomka – test '+p[0],desc:'Celá písomka nanečisto: násobenie a delenie, čísla nad 10 000, zaokrúhľovanie, rímske čísla.',n:items.length,items:items});
   });
 })();
+/* ---------- angličtina 2C (slovíčka) – 6. 12. 2026 ---------- */
+(function(){
+  var W=[['alive','nažive'],['classmate','spolužiak'],['dead','mŕtvy'],['Excuse me.','Prepáčte.'],['film star','filmová hviezda'],['friendly','priateľský'],
+   ['neighbour','sused'],['new','nový'],['over there','tam (neďaleko)'],['Pleased to meet you.','Teší ma.'],['policeman','policajt'],['postman','poštár'],
+   ['road','cesta'],['singer','spevák'],['student','študent'],['Thank you.','Ďakujem.'],['very','veľmi'],['yes','áno'],['no','nie']];
+  function oth(i,k){ return shuffle(W.filter(function(r,j){ return j!==i; })).slice(0,3).map(function(r){ return r[k]; }); }
+  var it=[];
+  W.forEach(function(r,i){
+    it.push({k:'mc',q:'Čo znamená „'+r[0]+'“?',a:r[1],o:[r[1]].concat(oth(i,1))});
+    if(/[ .]/.test(r[0])) it.push({k:'mc',nosay:true,q:'Ako to povieš po anglicky?',s:r[1],a:r[0],o:[r[0]].concat(oth(i,0))});
+    else it.push({k:'typed',nosay:true,q:'Napíš po anglicky.',w:r[1],hint:'2C',a:[r[0]]});
+  });
+  it=it.concat([
+   ['Stretneš nového spolužiaka a podávate si ruky. Čo povieš?','Pleased to meet you.',['Excuse me.','Good night.','Over there.']],
+   ['Chceš sa na ulici niekoho slušne niečo opýtať. Ako začneš?','Excuse me.',['Thank you.','Pleased to meet you.','Goodbye.']],
+   ['Niekto ti pomohol. Čo mu povieš?','Thank you.',['Excuse me.','Over there.','Pleased to meet you.']],
+   ['Kto nosí listy a balíky?','a postman',['a policeman','a singer','a film star']],
+   ['Kto spieva piesne?','a singer',['a postman','a neighbour','a policeman']],
+   ['Kto býva vo vedľajšom dome?','a neighbour',['a classmate','a film star','a student']],
+   ['Kto sedí s tebou v triede?','a classmate',['a neighbour','a postman','a policeman']],
+   ['Aký je opak slova „alive“?','dead',['new','friendly','very']],
+   ['Aký je opak slova „yes“?','no',['very','new','over there']],
+   ['Aký je opak slova „old“?','new',['dead','very','friendly']],
+   ['Čo znamená „He\'s very friendly.“?','Je veľmi priateľský.',['Je to môj priateľ.','Je veľmi starý.','Je to nový spolužiak.']],
+   ['Čo znamená „The road is over there.“?','Cesta je tam.',['Cesta je nová.','Tam je pošta.','Cesta je veľmi dlhá.']],
+   ['Čo znamená „Is she a film star?“?','Je filmová hviezda?',['Ona je filmová hviezda.','Kde je filmová hviezda?','Má rada filmy?']],
+   ['Odpovedz krátko: Is he a policeman? (áno)','Yes, he is.',['Yes, he are.','Yes, he has.','Yes, is he.']],
+   ['Odpovedz krátko: Is she a singer? (nie)',"No, she isn't.",["No, she aren't.","No, she not.","No, isn't she."]],
+   ['Odpovedz krátko: Are they students? (áno)','Yes, they are.',['Yes, they is.','Yes, they am.','Yes, are they.']],
+   ['Odpovedz krátko: Are you a new student? (nie)',"No, I'm not.",["No, I isn't.","No, I aren't.","No, I not."]],
+   ['Ktorá otázka je správna?','Is your neighbour friendly?',['Your neighbour is friendly?','Are your neighbour friendly?','Is friendly your neighbour?']]].map(mc));
+  it=it.concat(enGaps(["{Is/Are/Am} he a postman?","{Are/Is/Am} they your classmates?","{Am/Is/Are} I late? No, you aren't.",
+   "Is she a singer? No, she {isn't/aren't/not}.","Are you a student? Yes, I {am/is/are}.","My neighbour is {very/a/new} friendly.","Is Elvis alive? No, he's {dead/new/very}."]));
+  it=it.concat(matchItems([['policeman','policajt'],['postman','poštár'],['singer','spevák'],['neighbour','sused']],'Spoj anglické slovo s jeho významom.'));
+  it=it.concat(matchItems([['alive','nažive'],['dead','mŕtvy'],['friendly','priateľský'],['road','cesta']],'Spoj anglické slovo s jeho významom.'));
+  T.push({id:'a-2c',sub:'aj',name:'2C Slovíčka (Who are they?)',desc:'classmate, neighbour, postman, singer, Pleased to meet you…',n:12,items:it});
+})();
 T.concat(D).forEach(function(t){ t.items.forEach(function(it,i){ it.id=t.id+'#'+i; }); });
 
 if(typeof document==='undefined'){ module.exports={buildTest2:buildTest2,buildMathTest:buildMathTest,genAbc:genAbc,skCmp:skCmp,GEN:GEN,genRound:genRound,roman:roman,fmt:fmt,SUBJ:SUBJ,tagTokens:tagTokens,typedOk:typedOk,buildTest:buildTest,T:T,D:D,SD:SD,DET:DET,PAD:PAD,parseGaps:parseGaps,autoGap:autoGap,splitSentences:splitSentences,pickTokens:pickTokens,answerText:answerText,promptText:promptText,normItem:normItem,norm:norm,bare:bare,hlWord:hlWord,plain:plain,grade:grade}; return; }
@@ -3113,9 +3150,9 @@ function show(id){
 }
 function meta(t){ var b=best[t.id], f=freshCount(t); return (t.rev?'opakovanie zo 4. ročníka · ':'')+(t.gen?'stále nové príklady':(f===t.items.length?t.items.length+' úloh':f?f+' nových z '+t.items.length:'všetkých '+t.items.length+' prejdených'))+(b?' · najlepšie '+b.p+' %':''); }
 /* ---------- stav tém: preberáme teraz / už sme prebrali / dopredu (spoločné pre oba tablety) ---------- */
-var TERAZ=['m-pisA','m-pisB','m-pisC','s-prisl','s-znel','s-rozpr','s-pies',
+var TERAZ=['s-prisl','s-znel','s-rozpr','s-pies',
   'm-rim','m-os','m-porov2',
-  'a-rod','a-zam','a-u2','a-2a',
+  'a-2c','a-u2','a-rod','a-zam','a-2a',
   'g-objav','g-mapa','g-pohyby','g-povrch','b-cicav','b-vtaky','b-zivoc','d-pram','d-rod'];
 function stavDef(t){ return TERAZ.indexOf(t.id)>-1?'teraz':t.later?'dopredu':'prebrate'; }
 var OVR=store.get('s5.stav',{}); if(!OVR||typeof OVR!=='object') OVR={};
@@ -3593,6 +3630,10 @@ Object.assign(LEARN,{
   ['Na písomke bude','',['násobenie a delenie mimo malej násobilky (14 · 7, 152 : 8)','čísla nad 10 000 – zápis slovom a číslicami, rády, rozklad','ciferný súčet, párne a nepárne čísla','porovnávanie a usporadúvanie, nerovnosti, číselná os','zaokrúhľovanie – aritmetické, nahor, nadol','rímske čísla']],
   ['Zaokrúhľovanie','',['aritmetické: rozhoduje číslica za rádom – 0 až 4 nadol, 5 až 9 nahor','nahor: vždy na väčšie číslo (7 253 481 na stotisícky nahor = 7 300 000)','nadol: vždy na menšie číslo (7 253 481 na desaťtisícky nadol = 7 250 000)','najmenšie číslo, ktoré dá na stovky 1 900, je 1 850; najväčšie je 1 949']],
   ['Pozor na','',['≤ znamená menšie alebo rovné – hraničné číslo patrí medzi riešenia','hneď pred najmenším štvorciferným číslom je 999','rímske: I=1, V=5, X=10, L=50, C=100, D=500, M=1000; IV=4, IX=9, XL=40, XC=90, CD=400, CM=900']]],
+ 'a-2c':[
+  ['Slovíčka 2C','',['classmate – spolužiak, neighbour – sused, student – študent','policeman – policajt, postman – poštár, singer – spevák, film star – filmová hviezda','alive – nažive × dead – mŕtvy; new – nový; friendly – priateľský; very – veľmi','road – cesta; over there – tam (neďaleko); yes – áno, no – nie']],
+  ['Frázy','',['Pleased to meet you. – Teší ma.','Excuse me. – Prepáčte.','Thank you. – Ďakujem.']],
+  ['Otázky s „be“','',["Is he a policeman? – Yes, he is. / No, he isn't.","Are they students? – Yes, they are. / No, they aren't.","Are you new? – Yes, I am. / No, I'm not."]]],
  'g-objav':[
   ['Zámorské objavy','Moreplavci hľadali novú cestu do Indie za korením a zlatom.',['1492 – Krištof Kolumbus sa doplavil do Ameriky (myslel si, že je v Indii)','Amerika má meno podľa Ameriga Vespucciho; Vikingovia tam boli už okolo roku 1000','1498 – Vasco da Gama: cesta do Indie okolo Afriky','1519 – 1522 – Magellanova výprava prvýkrát okolo sveta → Zem je guľatá']],
   ['Póly a hlbiny','',['severný pól – Robert Peary (1909, dnes sa o tom pochybuje)','južný pól – Roald Amundsen (1911), Robert Scott o mesiac neskôr','Mariánska priekopa (Tichý oceán, takmer 11 km) – Jacques Piccard a Don Walsh, batyskaf Trieste (1960)','Mount Everest – Edmund Hillary a Tenzing Norgay (1953)']],
@@ -4218,6 +4259,6 @@ initShared();
 })();
 </script>
 
-<script>window.EDU_VER="28. 11. 2026 14:22";if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){});});}</script>
+<script>window.EDU_VER="6. 12. 2026 18:29";if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){});});}</script>
 </body>
 </html>
