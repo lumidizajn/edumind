@@ -3158,45 +3158,52 @@ GEN.pisn=function(){ var r=rnd(1,3), a, b;
   it=it.concat(matchItems([['alive','nažive'],['dead','mŕtvy'],['friendly','priateľský'],['road','cesta']],'Spoj anglické slovo s jeho významom.'));
   T.push({id:'a-2c',sub:'aj',name:'2C Slovíčka (Who are they?)',desc:'classmate, neighbour, postman, singer, Pleased to meet you…',n:12,items:it});
 })();
-/* ---------- biológia: vysokohorské rastliny a živočíchy (6. 12.) ---------- */
+/* ---------- biológia: vysokohorské rastliny a živočíchy – podľa zošita (6. 12.) ---------- */
 (function(){
-  var t=topicById('b-hory'); delete t.later; t.name='Vysokohorské rastliny a živočíchy'; t.desc='Kosodrevina, limba, plesnivec, kamzík, svišť, orol – podmienky a prispôsobenie.'; t.n=12;
+  var t=topicById('b-hory'); delete t.later; t.name='Vysokohorské rastliny a živočíchy'; t.desc='Kosodrevina, limba, brusnice, plesnivec, svišť, kamzík, orešnica – podľa zošita.'; t.n=12;
   var it=[
-   ['Kde začína vysokohorské pásmo?','nad hornou hranicou lesa',['pri rieke v nížine','v listnatom lese','v dedine pod horami']],
-   ['Aké podmienky sú vo vysokohorskom pásme?','nízke teploty, silný vietor, dlho leží sneh, krátke leto',['teplo a sucho celý rok','veľa tieňa od stromov','hlboká úrodná pôda']],
-   ['Aká je pôda vo vysokých horách?','plytká a kamenistá',['hlboká a úrodná','piesočnatá ako na púšti','močaristá']],
-   ['Aké je poradie pásiem od hranice lesa k vrcholu?','kosodrevina – vysokohorské lúky (hole) – skaly',['skaly – kosodrevina – hole','hole – listnatý les – kosodrevina','ihličnatý les – listnatý les – skaly']],
-   ['Prečo sú vysokohorské rastliny nízke?','chránia sa tak pred vetrom a chladom',['nemajú dosť vody z dažďa','zvieratá ich obhrýzajú','lebo rastú v tieni stromov']],
-   ['Prečo majú niektoré vysokohorské rastliny chĺpky?','chránia ich pred chladom a silným slnkom',['aby ich zvieratá jedli','aby rýchlejšie rástli','aby lákali hmyz vôňou']],
-   ['Prečo vysokohorské rastliny kvitnú rýchlo po roztopení snehu?','leto je krátke',['nemajú listy','v zime je tam teplo','kvitnú v noci']],
-   ['Ako sa správne volá kosodrevina?','borovica horská',['smrek obyčajný','borovica limbová','jedľa biela']],
-   ['Prečo je kosodrevina v horách dôležitá?','spevňuje pôdu, zadržiava vodu a sneh, chráni pred lavínami',['dáva drevo na nábytok','rodí jedlé ovocie','zohrieva vzduch']],
-   ['Ako rastie kosodrevina?','jej kmene a konáre sú poliehavé, rastie pri zemi',['rastie do výšky 40 metrov','rastie len vo vode','rastie ako tráva']],
-   ['Ako sa správne volá limba?','borovica limbová',['borovica horská','smrekovec opadavý','smrek obyčajný']],
-   ['Koľko ihlíc vyrastá u limby spolu v jednom zväzočku?','päť',['dve','jedna','desať']],
-   ['Ktorá vysokohorská rastlina má biele plstnaté listene a je chránená?','plesnivec alpínsky',['horec Clusiov','púpava lekárska','mak vlčí']],
-   ['Ktorá vysokohorská rastlina má veľké modré kvety v tvare zvončeka?','horec Clusiov',['plesnivec alpínsky','kosodrevina','soldanelka']],
-   ['Ktorá rastlina kvitne hneď pri topiacom sa snehu?','soldanelka karpatská',['slnečnica','kukurica','ruža']],
-   ['Čo rastie na holých skalách vo vysokých horách?','lišajníky a machy',['buky a duby','kukurica','trstina']],
-   ['Môžeme v národnom parku trhať kvety?','nie, rastliny v národnom parku sú chránené',['áno, koľko chceme','áno, ale iba plesnivec','áno, ak máme košík']],
-   ['Ktorý živočích žije v Tatrách a výborne skáče po skalách?','kamzík vrchovský tatranský',['srnec lesný','sviňa divá','zajac poľný']],
-   ['Čo pomáha kamzíkovi chodiť po skalách?','kopytá s pružnými vankúšikmi a ostrými okrajmi',['dlhý chvost','krídla','plávacie blany']],
-   ['Kto má u kamzíka rohy?','samec aj samica',['iba samec','iba samica','ani jeden']],
-   ['Čo robí svišť, keď zbadá nebezpečenstvo?','hlasno zahvízda a varuje ostatných',['vylezie na strom','skočí do vody','zaútočí']],
-   ['Ako prežije svišť zimu?','zimným spánkom v nore',['odletí na juh','zostane hore a je trávu pod snehom','prespí na strome']],
-   ['Do ktorej skupiny cicavcov patrí svišť?','hlodavce',['šelmy','párnokopytníky','hmyzožravce']],
-   ['Čo znamená, že kamzík a svišť tatranský sú endemity?','na svete žijú len na malom území – v Tatrách',['žijú na celom svete','sú to vtáky','žijú iba v zoo']],
-   ['Ktorý veľký dravý vták hniezdi vo vysokých horách na skalách?','orol skalný',['sýkorka bielolíca','ďateľ veľký','kukučka jarabá']],
-   ['Ktorý vták šplhá po skalách a má červené škvrny na krídlach?','murárik červenokrídly',['orol skalný','pinka lesná','sova lesná']],
-   ['Ktorý chránený motýľ žije na skalnatých miestach v horách?','jasoň červenooký',['mlynárik kapustový','babôčka pávooká','vošky']],
-   ['Ktorý malý hlodavec žije vysoko v Tatrách medzi kameňmi?','hraboš snežný',['myš domová','potkan','škrečok']],
-   ['Ktorá šelma chodí za potravou aj do vysokých hôr?','medveď hnedý',['líška polárna','lev','tuleň']],
-   ['Ako sa volajú jazerá v Tatrách?','plesá',['priehrady','rybníky','mláky']],
-   ['Ktorý je najstarší národný park na Slovensku?','TANAP – Tatranský národný park',['Pieniny','Slovenský raj','Malá Fatra']],
-   ['Prečo sú vysokohorské rastliny a živočíchy chránené?','je ich málo, majú ťažké podmienky a mohli by vyhynúť',['sú jedovaté','sú nebezpečné','rastú všade']]].map(mc);
-  it=it.concat(matchItems([['kosodrevina','borovica horská'],['limba','borovica limbová'],['plesnivec alpínsky','biele plstnaté listene'],['soldanelka karpatská','kvitne pri snehu']],'Spoj rastlinu s tým, čo o nej platí.'));
-  it=it.concat(matchItems([['kamzík','skáče po skalách'],['svišť','hvízda a spí v nore'],['orol skalný','dravý vták'],['murárik','šplhá po skalách']],'Spoj živočícha s tým, čo o ňom platí.'));
-  t.items=it.concat(t.items);
+   ['Kde sú vysokohorské spoločenstvá?','v najvyšších polohách Slovenska',['v nížinách pri riekach','v listnatých lesoch','v mestách']],
+   ['Aký je vo vysokohorských spoločenstvách zásah človeka?','najmenší',['najväčší','veľký ako v meste','ľudia tam úplne všetko zmenili']],
+   ['Čo tvorí vysokohorské spoločenstvá?','horná hranica lesa, kosodrevina, horské lúky, skalné bralá',['polia, sady a záhrady','rybníky a močiare','listnaté lesy a vinice']],
+   ['Aké podmienky sú vo vysokých horách?','drsné – tuhé a dlhé zimy bohaté na sneh a ľadovec, krátke mierne letá',['teplé dlhé letá a krátke zimy bez snehu','sucho a horúčava celý rok','mierne zimy bez snehu']],
+   ['Ktoré ihličnaté dreviny rastú vo vysokých horách?','borovica kosodrevinová a borovica limba',['dub a buk','brusnica pravá a brusnica čučoriedková','smrek a jedľa v nížinách']],
+   ['Ako sa inak volá borovica kosodrevinová?','kosodrevina',['limba','čučoriedka','lomikameň']],
+   ['Aká je borovica limba?','odolná voči vetru',['rastie len vo vode','zhadzuje listy','je to nízka bylina']],
+   ['Ktoré listnaté dreviny (nízke kríky) rastú vo vysokých horách?','brusnica pravá a brusnica čučoriedková',['borovica kosodrevinová a borovica limba','buk a dub','lipa a javor']],
+   ['Aké sú brusnica pravá a brusnica čučoriedková?','nízke kríky',['vysoké stromy','ihličnaté dreviny','lišajníky']],
+   ['Ktoré byliny sú nekvitnúce?','machy a lišajníky',['horce a lomikameň','plesnivec a trávy','brusnice']],
+   ['Ako sa volá lišajník, ktorý rastie vo vysokých horách?','zemepisník mapovitý',['horec bodkovaný','lomikameň','plesnivec alpínsky']],
+   ['Aké sú kvitnúce byliny vo vysokých horách?','nízke, drobné, poduškovité porasty odolné vetru',['vysoké s veľkými listami','rastú len vo vode','sú to vysoké stromy']],
+   ['Prečo rastú kvitnúce byliny v poduškách?','sú odolné vetru a udržujú vlhko a teplo',['aby ich zvieratá ľahšie našli','aby rástli do výšky','lebo nemajú korene']],
+   ['Kde rastie lomikameň?','v štrbinách skál',['vo vode','na stromoch','na poli']],
+   ['Ktoré horce rastú vo vysokých horách?','horec Clusiov a horec bodkovaný',['horec poľný a horec lúčny','horec lesný a horec vodný','horec záhradný']],
+   ['Ktorá kvitnúca bylina je symbolom Tatier?','plesnivec alpínsky',['horec Clusiov','lomikameň','brusnica pravá']],
+   ['Ktoré bezstavovce žijú vo vysokých horách?','slimáky, hmyz, pavúky, opeľovače',['ryby a žaby','raky a mušle','žiadne']],
+   ['Čo chráni stavovce vo vysokých horách pred únikom tepla?','husté perie a hustá srsť',['tenká koža','šupiny','dlhý chvost']],
+   ['Čo si vytvárajú stavovce na zimu?','tukové zásoby',['hniezda z ľadu','nové rohy','ulity']],
+   ['Ako sa inak volá zimný spánok?','hibernácia',['migrácia','opelenie','parazitizmus']],
+   ['Ktoré vysokohorské živočíchy prespia zimu zimným spánkom?','medveď hnedý a svišť vrchovský',['kamzík a orol skalný','rys a vlk','orešnica a orol']],
+   ['Prečo vtáky vo vysokých horách žijú?','majú vhodné podmienky na hniezdenie',['je tam teplo','je tam veľa vody','nie sú tam skaly']],
+   ['Je orešnica perlovaná stály, alebo sťahovavý vták?','stály',['sťahovavý','prilieta len v lete','odlieta na zimu do Afriky']],
+   ['Čím sa živí orešnica perlovaná?','hmyzom a semenami stromov',['vtákmi a cicavcami','rybami','trávou']],
+   ['Ktorý vysokohorský vták je dravec?','orol skalný',['orešnica perlovaná','sýkorka','kukučka']],
+   ['Čím sa živí orol skalný?','vtákmi a cicavcami',['semenami stromov','trávou','lišajníkmi']],
+   ['Ako dlho hibernuje svišť vrchovský?','7 mesiacov',['1 týždeň','2 mesiace','vôbec nehibernuje']],
+   ['Kde žije svišť vrchovský?','na lúkach, v skalných dutinách',['na stromoch','vo vode','v lese pri rieke']],
+   ['Čím sa živí svišť vrchovský?','je bylinožravec',['je mäsožravec','je hmyzožravec','loví vtáky']],
+   ['Kde žije kamzík vrchovský tatranský?','na skalách',['v nížine','vo vode','v nore pod zemou']],
+   ['Kto má u kamzíka vrchovského tatranského rohy?','samce i samice',['iba samce','iba samice','nikto']],
+   ['Čo dokáže vycítiť kamzík?','lavínu',['dážď o týždeň','zemetrasenie na mori','ľudí v meste']],
+   ['Čím sa živí kamzík vrchovský tatranský?','je bylinožravec',['je mäsožravec','je všežravec','živí sa hmyzom']],
+   ['Čo je endemit?','živočích, ktorý nežije nikde inde na svete',['živočích, ktorý žije všade','živočích, ktorý spí v zime','živočích, ktorý loví iné zvieratá']],
+   ['Ktorý vysokohorský živočích je endemit?','kamzík vrchovský tatranský',['medveď hnedý','vlk dravý','orol skalný']],
+   ['Ktoré veľké šelmy žijú aj vo vysokých horách?','medveď hnedý, rys ostrovid, vlk dravý',['lev, tiger, gepard','líška polárna a tuleň','krokodíl a had']]].map(mc);
+  it=it.concat(matchItems([['borovica kosodrevinová','ihličnatá drevina'],['brusnica čučoriedková','nízky krík'],['zemepisník mapovitý','lišajník'],['lomikameň','štrbiny skál']],'Spoj rastlinu s tým, čo o nej platí.'));
+  it=it.concat(matchItems([['svišť vrchovský','hibernuje 7 mesiacov'],['kamzík vrchovský tatranský','endemit, vycíti lavínu'],['orol skalný','dravec'],['orešnica perlovaná','hmyz a semená stromov']],'Spoj živočícha s tým, čo o ňom platí.'));
+  var SK=['ihličnatá drevina','listnatá drevina (krík)','nekvitnúca bylina','kvitnúca bylina'];
+  it=it.concat([['borovica limba',0],['borovica kosodrevinová',0],['brusnica pravá',1],['brusnica čučoriedková',1],['zemepisník mapovitý',2],['machy',2],['horec Clusiov',3],['horec bodkovaný',3],['lomikameň',3],['plesnivec alpínsky',3]]
+   .map(function(r){ return {k:'mc',fixed:true,q:'Kam patrí táto rastlina?',s:r[0],a:SK[r[1]],o:SK}; }));
+  t.items=it;
 })();
 T.concat(D).forEach(function(t){ t.items.forEach(function(it,i){ it.id=t.id+'#'+i; }); });
 
@@ -3719,10 +3726,11 @@ Object.assign(LEARN,{
   ['Frázy','',['Pleased to meet you. – Teší ma.','Excuse me. – Prepáčte.','Thank you. – Ďakujem.']],
   ['Otázky s „be“','',["Is he a policeman? – Yes, he is. / No, he isn't.","Are they students? – Yes, they are. / No, they aren't.","Are you new? – Yes, I am. / No, I'm not."]]],
  'b-hory':[
-  ['Podmienky','Vysokohorské pásmo je nad hornou hranicou lesa: kosodrevina → hole (vysokohorské lúky) → skaly.',['nízke teploty, silný vietor, sneh dlho leží, krátke leto','plytká kamenistá pôda']],
-  ['Rastliny','Sú nízke, často chlpaté, rýchlo kvitnú.',['kosodrevina = borovica horská – poliehavá, spevňuje pôdu, chráni pred lavínami','limba = borovica limbová – 5 ihlíc vo zväzočku','plesnivec alpínsky – biele plstnaté listene, chránený','horec Clusiov – modré zvonkovité kvety; soldanelka karpatská – kvitne pri snehu','na skalách lišajníky a machy']],
-  ['Živočíchy','',['kamzík vrchovský tatranský – skáče po skalách, rohy má samec aj samica','svišť vrchovský tatranský – hlodavec, hvízdaním varuje, zimný spánok v nore','kamzík a svišť tatranský sú endemity – žijú len v Tatrách','orol skalný – dravec; murárik červenokrídly – šplhá po skalách','jasoň červenooký – chránený motýľ; hraboš snežný; medveď hnedý']],
-  ['Ochrana','',['TANAP – najstarší národný park na Slovensku','rastliny v národnom parku netrháme']]],
+  ['Vysokohorské spoločenstvá','Najvyššie polohy Slovenska, najmenší zásah človekom.',['tvorí ich: horná hranica lesa, kosodrevina, horské lúky, skalné bralá','drsné podmienky – tuhé a dlhé zimy bohaté na sneh a ľadovec, krátke mierne letá']],
+  ['Rastlinstvo','',['ihličnaté dreviny – borovica kosodrevinová (kosodrevina), borovica limba – odolná voči vetru','listnaté dreviny – brusnica pravá, brusnica čučoriedková (nízke kríky)','nekvitnúce byliny – machy, lišajníky (zemepisník mapovitý)','kvitnúce byliny – nízke, drobné, poduškovité porasty odolné vetru, udržujú vlhko a teplo: vysokohorské trávy, lomikameň (v štrbinách skál), horec Clusiov, horec bodkovaný','symbol Tatier – plesnivec alpínsky']],
+  ['Živočíšstvo','',['bezstavovce – slimáky, hmyz, pavúky, opeľovače','stavovce – husté perie a hustá srsť (ochrana pred únikom tepla), tukové zásoby na zimu','zimný spánok (hibernácia) – medveď hnedý, svišť vrchovský']],
+  ['Vtáky','Majú vhodné podmienky na hniezdenie.',['orešnica perlovaná – stála, potrava: hmyz, semená stromov','orol skalný – dravec, potrava: vtáky, cicavce']],
+  ['Cicavce','',['svišť vrchovský – hibernuje 7 mesiacov, žije na lúkach, v skalných dutinách, bylinožravec','kamzík vrchovský tatranský – žije na skalách, samce i samice majú rohy, bylinožravec, vycíti lavínu','endemit – živočích, ktorý nežije nikde inde na svete','medveď hnedý, rys ostrovid, vlk dravý']]],
  'g-objav':[
   ['Zámorské objavy','Moreplavci hľadali novú cestu do Indie za korením a zlatom.',['1492 – Krištof Kolumbus sa doplavil do Ameriky (myslel si, že je v Indii)','Amerika má meno podľa Ameriga Vespucciho; Vikingovia tam boli už okolo roku 1000','1498 – Vasco da Gama: cesta do Indie okolo Afriky','1519 – 1522 – Magellanova výprava prvýkrát okolo sveta → Zem je guľatá']],
   ['Póly a hlbiny','',['severný pól – Robert Peary (1909, dnes sa o tom pochybuje)','južný pól – Roald Amundsen (1911), Robert Scott o mesiac neskôr','Mariánska priekopa (Tichý oceán, takmer 11 km) – Jacques Piccard a Don Walsh, batyskaf Trieste (1960)','Mount Everest – Edmund Hillary a Tenzing Norgay (1953)']],
@@ -4348,6 +4356,6 @@ initShared();
 })();
 </script>
 
-<script>window.EDU_VER="6. 12. 2026 18:34";if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){});});}</script>
+<script>window.EDU_VER="6. 12. 2026 18:48";if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){});});}</script>
 </body>
 </html>
